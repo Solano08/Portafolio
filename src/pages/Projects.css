@@ -1,0 +1,125 @@
+.projects-hero {
+  padding-top: calc(var(--header-h) + clamp(3rem, 9vh, 6rem));
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.projects-hero__top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.projects-hero__title {
+  max-width: 12ch;
+}
+
+.projects-hero__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.projects-hero__bottom .lead {
+  max-width: 46ch;
+}
+
+.filters {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(6, 10, 20, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.filter {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  color: var(--ink-2);
+  transition: color 0.4s ease;
+}
+
+.filter:hover {
+  color: var(--ink);
+}
+
+.filter.is-active {
+  color: #fff;
+}
+
+.filter:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.filter__pill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, #2a97ff, #1d4dff);
+  box-shadow:
+    0 6px 24px -6px rgba(42, 151, 255, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.filter__label,
+.filter__count {
+  position: relative;
+}
+
+.filter__count {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  opacity: 0.7;
+}
+
+.projects-list {
+  padding-bottom: clamp(3rem, 8vw, 6rem);
+}
+
+.pgrid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(3rem, 5vw, 4.5rem) clamp(1.5rem, 3vw, 3rem);
+}
+
+@media (min-width: 960px) {
+  .pgrid__item.is-offset {
+    margin-top: clamp(4rem, 8vw, 8rem);
+  }
+}
+
+@media (max-width: 959px) {
+  .pgrid {
+    grid-template-columns: 1fr;
+    max-width: 680px;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .filters {
+    border-radius: 20px;
+  }
+
+  .filter {
+    height: 36px;
+    padding: 0 13px;
+    font-size: 13px;
+  }
+}

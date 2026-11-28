@@ -1,0 +1,82 @@
+/* Texto que rueda */
+.roll {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  vertical-align: top;
+  line-height: 1.2;
+}
+
+.roll__row {
+  display: inline-flex;
+}
+
+.roll__row--clone {
+  position: absolute;
+  left: 0;
+  top: 100%;
+}
+
+.roll__char {
+  display: inline-block;
+  transition: transform 0.55s var(--ease-out);
+  transition-delay: calc(var(--i) * 14ms);
+}
+
+:is(a, button):hover .roll__char,
+:is(a, button):focus-visible .roll__char {
+  transform: translateY(-100%);
+}
+
+/* Magnético */
+.magnetic {
+  display: inline-block;
+}
+
+/* Tarjeta con foco de luz */
+.spot {
+  --mx: 50%;
+  --my: 0%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-2);
+  background: linear-gradient(180deg, rgba(18, 27, 48, 0.55), rgba(6, 10, 20, 0.45));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.spot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(440px circle at var(--mx) var(--my), rgba(42, 151, 255, 0.16), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.spot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: radial-gradient(280px circle at var(--mx) var(--my), rgba(150, 205, 255, 0.7), transparent 45%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.spot:hover::before,
+.spot:hover::after {
+  opacity: 1;
+}

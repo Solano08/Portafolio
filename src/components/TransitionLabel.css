@@ -1,0 +1,25 @@
+.tlabel {
+  position: fixed;
+  inset: 0;
+  z-index: 58;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  pointer-events: none;
+}
+
+.tlabel__mask {
+  display: block;
+  overflow: hidden;
+  padding: 0.06em 0.1em 0.12em;
+}
+
+.tlabel__text {
+  display: block;
+  font-size: clamp(2.6rem, 7vw, 6.5rem);
+  font-weight: 460;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+}

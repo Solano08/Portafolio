@@ -1,0 +1,308 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  height: var(--header-h);
+  padding-inline: var(--pad);
+}
+
+/* Isla: arriba, la marca, la navegación y "Hablemos" van separadas; al hacer scroll se unen en una sola barra. */
+.island {
+  --island-gap: 1.5rem;
+  --island-gaps: 2;
+  --island-pad-start: 0px;
+  --island-pad-end: 0px;
+  --island-morph: 0.9s var(--ease-out);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--island-gap);
+  width: 100%;
+  height: 56px;
+  margin-inline: auto;
+  padding-inline: var(--island-pad-start) var(--island-pad-end);
+  border-radius: 22px;
+  pointer-events: auto;
+  transition:
+    width var(--island-morph),
+    padding var(--island-morph);
+}
+
+.header.is-compact .island {
+  --island-pad-start: 20px;
+  --island-pad-end: 8px;
+  width: calc(
+    var(--island-content, 100%) + var(--island-gap) * var(--island-gaps) + var(--island-pad-start) +
+      var(--island-pad-end)
+  );
+}
+
+/* Vidrio líquido: arriba solo envuelve la navegación; en la barra se expande hasta cubrirlo todo. */
+.island__bg {
+  position: absolute;
+  inset: 4px calc(50% - var(--nav-w, 0px) / 2);
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(20, 30, 54, 0.46), rgba(8, 12, 24, 0.4));
+  box-shadow:
+    inset 0 1px 8px rgba(255, 255, 255, 0.05),
+    inset 0 -6px 12px -8px rgba(120, 190, 255, 0.16),
+    0 12px 32px -18px rgba(0, 0, 0, 0.8);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
+  /* La luz golpea el canto arriba a la izquierda y se refleja abajo a la derecha. Los brillos se miden
+     en px para no deformarse cuando la cápsula se ensancha. */
+  --glass-rim:
+    radial-gradient(180px 44px at 22% 0%, rgba(255, 255, 255, 0.62), transparent 70%),
+    radial-gradient(150px 36px at 80% 100%, rgba(168, 230, 255, 0.32), transparent 70%),
+    linear-gradient(rgba(220, 232, 255, 0.09), rgba(220, 232, 255, 0.09));
+  transition:
+    inset var(--island-morph),
+    opacity 0.6s ease;
+}
+
+.header.is-compact .island__bg {
+  inset: 0;
+}
+
+.island__start,
+.island__end {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1 1 0;
+  min-width: max-content;
+}
+
+.island__end {
+  justify-content: flex-end;
+}
+
+/* Marca */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  white-space: nowrap;
+  transition: gap var(--island-morph);
+}
+
+.header.is-compact .brand {
+  gap: 0.8rem;
+}
+
+.brand__logo {
+  width: auto;
+  height: 30px;
+  color: #fff;
+}
+
+.brand__name {
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  font-size: 15px;
+  font-weight: 560;
+  letter-spacing: -0.01em;
+  transition:
+    max-width var(--island-morph),
+    opacity 0.45s ease;
+}
+
+.header.is-compact .brand__name {
+  max-width: 8.5rem;
+  opacity: 1;
+}
+
+/* Llamada a la acción */
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.header__cta {
+  --btn-fill: var(--blue);
+  gap: 0.65rem;
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.header__cta:hover,
+.header__cta:focus-visible {
+  border-color: rgba(120, 190, 255, 0.6);
+  box-shadow: 0 8px 26px -8px rgba(42, 151, 255, 0.7);
+}
+
+.menu-btn {
+  position: relative;
+  display: none;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.03);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.menu-btn__line {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 18px;
+  height: 1.5px;
+  margin: -0.75px 0 0 -9px;
+  border-radius: 2px;
+  background: var(--ink);
+  transition: transform 0.6s var(--ease-out);
+}
+
+.menu-btn__line--top {
+  transform: translateY(-4px);
+}
+
+.menu-btn__line--bottom {
+  transform: translateY(4px);
+}
+
+.menu-btn.is-open .menu-btn__line--top {
+  transform: rotate(45deg);
+}
+
+.menu-btn.is-open .menu-btn__line--bottom {
+  transform: rotate(-45deg);
+}
+
+/* Menú móvil */
+.mmenu {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(var(--header-h) + 4vh) var(--pad) calc(2rem + env(safe-area-inset-bottom));
+  background:
+    radial-gradient(130% 48% at 50% 112%, rgba(168, 230, 255, 0.4), rgba(42, 151, 255, 0.22) 30%, transparent 62%),
+    radial-gradient(70% 40% at 90% 0%, rgba(29, 77, 255, 0.18), transparent 70%),
+    #02050c;
+}
+
+.mmenu__nav ul {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.mmenu__item {
+  overflow: hidden;
+}
+
+.mmenu__row {
+  display: block;
+}
+
+.mmenu__link {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  font-size: clamp(2.8rem, 14vw, 5rem);
+  font-weight: 470;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  color: var(--ink-2);
+}
+
+.mmenu__link.is-active {
+  color: var(--ink);
+}
+
+.mmenu__index {
+  margin-top: 0.7em;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--blue);
+}
+
+.mmenu__footer {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.mmenu__mail {
+  font-size: 18px;
+}
+
+.mmenu__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.mmenu__socials {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.mmenu__socials a {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+}
+
+.mmenu__socials svg {
+  width: 17px;
+  height: 17px;
+}
+
+@media (max-width: 959px) {
+  .island {
+    --island-gap: 0.75rem;
+    --island-gaps: 1;
+  }
+
+  .header.is-compact .island {
+    --island-pad-start: 18px;
+    --island-pad-end: 10px;
+  }
+
+  /* Sin navegación visible, la barra nace desde el centro al hacer scroll. */
+  .island__bg {
+    opacity: 0;
+  }
+
+  .header.is-compact .island__bg {
+    opacity: 1;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+}
+
+@media (max-width: 520px) {
+  .header__cta-wrap {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .island__bg {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(8, 12, 24, 0.94);
+  }
+}

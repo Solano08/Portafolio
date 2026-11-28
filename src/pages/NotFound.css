@@ -1,0 +1,35 @@
+.notfound__hero {
+  display: grid;
+  align-items: end;
+  min-height: 100svh;
+  padding-top: calc(var(--header-h) + 2rem);
+  padding-bottom: clamp(3rem, 12vh, 7rem);
+  text-align: center;
+}
+
+.notfound__inner {
+  display: grid;
+  justify-items: center;
+  gap: clamp(1.1rem, 2.2vw, 1.75rem);
+}
+
+.notfound__inner .lead {
+  max-width: 44ch;
+  margin-inline: auto;
+}
+
+.notfound__actions {
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.notfound__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.75rem;
+  font-size: 14px;
+  color: var(--ink-2);
+}

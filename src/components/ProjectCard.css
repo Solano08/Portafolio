@@ -1,0 +1,125 @@
+.pcard {
+  position: relative;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.pcard__hit {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: 20px;
+}
+
+.pcard__media {
+  position: relative;
+  border-radius: 18px;
+}
+
+.pcard__cover {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+  transform-origin: 50% 50%;
+}
+
+.pcard__placeholder {
+  aspect-ratio: 16 / 10;
+  border-radius: 18px;
+  border: 1px dashed var(--line-2);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.pcard__badge {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  z-index: 2;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(4, 8, 18, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.pcard__open {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #02040a;
+  opacity: 0;
+  transform: scale(0.6) rotate(-45deg);
+  transition:
+    opacity 0.5s ease,
+    transform 0.7s var(--ease-out);
+}
+
+.pcard__open svg {
+  width: 16px;
+  height: 16px;
+}
+
+.pcard:hover .pcard__open,
+.pcard:focus-within .pcard__open {
+  opacity: 1;
+  transform: none;
+}
+
+.pcard:hover .cover__window,
+.pcard:focus-within .cover__window {
+  transform: translateY(-3%);
+}
+
+.pcard:hover .cover__glow,
+.pcard:focus-within .cover__glow {
+  opacity: 1;
+  transform: scale(1.15);
+}
+
+.pcard:hover .cover__img {
+  transform: scale(1.04);
+}
+
+.pcard__meta {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.pcard__heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.pcard__title {
+  font-size: clamp(1.3rem, 1.8vw, 1.65rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.pcard__summary {
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+.pcard__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+}

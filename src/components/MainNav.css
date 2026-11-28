@@ -1,0 +1,107 @@
+.nav {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  height: 48px;
+}
+
+.nav__list {
+  display: flex;
+  height: 100%;
+}
+
+.nav__list > li {
+  display: flex;
+}
+
+.nav__link {
+  --link-pad: 18px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding-inline: var(--link-pad);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  color: var(--ink-2);
+  transition: color 0.45s ease;
+}
+
+.nav__link:hover,
+.nav__link.is-active {
+  color: var(--ink);
+}
+
+/* Página activa: luz con el degradado de marca que entra por el borde inferior del vidrio
+   y se desliza de un enlace a otro. */
+.nav__indicator {
+  position: absolute;
+  inset-inline: var(--link-pad);
+  bottom: 0;
+  height: 28px;
+  pointer-events: none;
+  /* La luz se corta en el borde del vidrio, nunca por debajo. */
+  clip-path: inset(-24px -24px 0 -24px);
+  transition: bottom var(--island-morph);
+}
+
+/* En la barra compacta el vidrio sobresale 4px bajo la navegación. */
+.header.is-compact .nav__indicator {
+  bottom: -4px;
+}
+
+/* Dos capas desenfocadas a distinto radio: un halo amplio que el vidrio parece esparcir
+   y un origen más vivo pegado al borde. */
+.nav__indicator::before,
+.nav__indicator::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--blue-deep), var(--blue), var(--cyan));
+  /* Apagada hasta que la navegación termina de entrar; al encenderse sube desde el canto y se abre
+     hacia los lados. Va en los pseudoelementos porque motion escribe el transform del indicador. */
+  opacity: 0;
+  transform: translateY(8px) scaleX(0.4);
+  transition:
+    opacity 0.9s ease,
+    transform 1.1s var(--ease-out);
+}
+
+.nav__indicator::before {
+  inset-inline: -4px;
+  height: 10px;
+  filter: blur(9px);
+}
+
+.nav__indicator::after {
+  inset-inline: 18%;
+  height: 4px;
+  filter: blur(3px);
+}
+
+.nav.is-lit .nav__indicator::before,
+.nav.is-lit .nav__indicator::after {
+  transform: none;
+}
+
+.nav.is-lit .nav__indicator::before {
+  opacity: 0.55;
+}
+
+.nav.is-lit .nav__indicator::after {
+  opacity: 0.5;
+}
+
+.nav__link:focus-visible {
+  outline-offset: -2px;
+  border-radius: 999px;
+}
+
+@media (max-width: 959px) {
+  .nav {
+    display: none;
+  }
+}

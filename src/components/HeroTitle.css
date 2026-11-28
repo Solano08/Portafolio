@@ -1,0 +1,45 @@
+.ht {
+  --fs: clamp(3.2rem, min(13.2vw, 21vh), 15rem);
+  position: relative;
+  width: fit-content;
+  margin-inline: auto;
+  font-size: var(--fs);
+}
+
+.ht__title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 1em;
+  font-weight: 460;
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.ht__line {
+  display: block;
+  overflow: hidden;
+  padding: 0.1em 0.04em 0.05em 0;
+  margin: -0.1em -0.04em -0.05em 0;
+  perspective: 800px;
+}
+
+.ht__word {
+  display: inline-block;
+  transform-style: preserve-3d;
+}
+
+.ht__char {
+  display: inline-block;
+  transform-origin: 50% 100% -0.3em;
+}
+
+@media (max-width: 767px) {
+  .ht {
+    --fs: clamp(3rem, min(21vw, 15vh), 7rem);
+  }
+}

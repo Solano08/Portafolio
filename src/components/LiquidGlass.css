@@ -1,0 +1,27 @@
+.liquid-glass {
+  pointer-events: none;
+}
+
+/* Con refracción el propio filtro esmerila el interior y deja el canto nítido. */
+@media (prefers-reduced-transparency: no-preference) {
+  .liquid-glass.is-refracting {
+    backdrop-filter: var(--refraction) saturate(var(--glass-saturate, 170%));
+  }
+}
+
+/* Borde especular: un aro de 1px que brilla donde la luz golpea el canto; cada uso lo define en --glass-rim. */
+.liquid-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--glass-rim, linear-gradient(rgba(220, 232, 255, 0.12), rgba(220, 232, 255, 0.12)));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
